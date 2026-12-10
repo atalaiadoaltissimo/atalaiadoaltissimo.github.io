@@ -26,3 +26,228 @@
     navigator.clipboard.writeText(location.href).then(function () { comp.textContent = "Link copiado!"; });
   };
 })();
+
+// Pesquisa de estudos (portal e lista) e botao de busca do topo.
+(function () {
+  var q = document.getElementById("q");
+  if (!q) return;
+  var semAcento = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); };
+  var cards = document.querySelectorAll(".card[data-busca]");
+  var vazio = document.getElementById("sem-result");
+  q.addEventListener("input", function () {
+    var termo = semAcento(q.value.trim());
+    var achou = 0;
+    cards.forEach(function (c) {
+      var ok = !termo || semAcento(c.getAttribute("data-busca")).indexOf(termo) !== -1;
+      c.hidden = !ok;
+      if (ok) achou++;
+    });
+    if (vazio) vazio.hidden = achou > 0;
+  });
+  var abrir = document.getElementById("abrir-busca");
+  if (abrir) abrir.onclick = function () {
+    document.getElementById("estudos").scrollIntoView();
+    setTimeout(function () { q.focus(); }, 300);
+  };
+})();
+
+// Formulario de pedidos de oracao (envio pelo Web3Forms; o e-mail de destino fica no servico, nao no site).
+(function () {
+  var f = document.getElementById("form-oracao");
+  if (!f) return;
+  var st = document.getElementById("form-status");
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var chave = f.getAttribute("data-chave");
+    var pedido = f.pedido.value.trim();
+    if (!pedido) { st.textContent = "Escreva o seu pedido antes de enviar."; f.pedido.focus(); return; }
+    if (!f.consentimento.checked) { st.textContent = "Marque a caixa de concordância para enviar."; return; }
+    if (f.botcheck.checked || !chave) return;
+    var anon = f.anonimo.checked;
+    var dados = {
+      access_key: chave,
+      subject: f.subject.value,
+      from_name: f.from_name.value,
+      nome: anon ? "(anônimo)" : (f.nome.value.trim() || "(não informado)"),
+      pedido: pedido,
+      email_para_resposta: f.email.value.trim() || "(não informado)",
+      botcheck: false
+    };
+    if (f.email.value.trim()) dados.replyto = f.email.value.trim();
+    var btn = f.querySelector("button[type=submit]");
+    btn.disabled = true; st.textContent = "Enviando…";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(dados)
+    }).then(function (r) { return r.json(); }).then(function (j) {
+      if (j.success) {
+        f.reset();
+        st.textContent = "Pedido recebido. Estaremos orando por você. Deus abençoe!";
+      } else { st.textContent = "Não foi possível enviar agora. Tente de novo em instantes."; }
+    }).catch(function () { st.textContent = "Sem conexão. Tente de novo em instantes."; })
+      .finally(function () { btn.disabled = false; });
+  });
+})();
+
+// Palavra do dia: troca sozinha a cada dia (mesma escolha para todos no mesmo dia).
+(function () {
+  var dados = document.getElementById("palavras");
+  if (!dados) return;
+  var lista = JSON.parse(dados.textContent);
+  var hoje = new Date();
+  var dia = Math.floor(Date.UTC(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()) / 86400000);
+  var p = lista[dia % lista.length];
+  document.getElementById("palavra-texto").textContent = p.r ? "“" + p.t + "”" : p.t;
+  var ref = document.getElementById("palavra-ref");
+  if (p.r) { ref.textContent = p.r; ref.hidden = false; }
+  var link = document.getElementById("palavra-link");
+  if (p.u) { link.querySelector("a").href = p.u; link.hidden = false; }
+  var data = document.getElementById("palavra-data");
+  data.textContent = hoje.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+})();
+
+// ---------- Animacoes discretas (desligadas para quem pede "reduzir movimento") ----------
+(function () {
+  var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduz) return;
+  document.documentElement.classList.add("anim");
+
+  // 1) Surgir ao rolar
+  var alvos = document.querySelectorAll(
+    ".secao, .foto, .verso, .resumo, .refletir, .sugestao, .destaque, .comparar, .lista-nao, .pensamento," +
+    ".card, .album, .tile, .playlist, .ep, .bloco > h2, .cta, .indice, .faixas li, .form-oracao, .player");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    alvos.forEach(function (el, k) {
+      el.classList.add("rev");
+      if (el.matches(".tile, .album, .faixas li")) el.style.transitionDelay = (k % 6) * 70 + "ms";
+      io.observe(el);
+    });
+  }
+
+  // 2) Parallax na imagem de capa
+  var capa = document.querySelector(".capa-img, .hero-fundo");
+  var pedido = false;
+  function parallax() {
+    pedido = false;
+    var y = window.scrollY;
+    if (capa && y < window.innerHeight * 1.2) capa.style.transform = "translate3d(0," + (y * 0.35) + "px,0) scale(1.06)";
+  }
+  if (capa) {
+    window.addEventListener("scroll", function () { if (!pedido) { pedido = true; requestAnimationFrame(parallax); } }, { passive: true });
+    parallax();
+  }
+
+  // 4) Poeira dourada na capa
+  var topo = document.querySelector(".capa, .hero-portal");
+  if (!topo) return;
+  var cv = document.createElement("canvas");
+  cv.className = "poeira";
+  cv.setAttribute("aria-hidden", "true");
+  topo.appendChild(cv);
+  var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), parts = [];
+  function medir() {
+    W = topo.clientWidth; H = topo.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(70, W * H / 9000));
+    parts = [];
+    for (var i = 0; i < n; i++) parts.push(nova(true));
+  }
+  function nova(inicio) {
+    return { x: Math.random() * W, y: inicio ? Math.random() * H : H + 10, r: Math.random() * 1.8 + 0.4,
+             v: Math.random() * 0.35 + 0.12, d: (Math.random() - 0.5) * 0.25, a: Math.random() * 0.6 + 0.25,
+             f: Math.random() * Math.PI * 2 };
+  }
+  var visivel = true;
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; }).observe(topo);
+  function quadro(t) {
+    if (visivel && !document.hidden) {
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.y -= p.v; p.x += p.d + Math.sin(t / 2400 + p.f) * 0.15;
+        if (p.y < -10) parts[i] = p = nova(false);
+        var brilho = p.a * (0.75 + 0.25 * Math.sin(t / 700 + p.f));
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(240,205,120," + brilho.toFixed(3) + ")";
+        ctx.shadowColor = "rgba(240,205,120,.8)"; ctx.shadowBlur = 6;
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(quadro);
+  }
+  medir();
+  window.addEventListener("resize", medir);
+  requestAnimationFrame(quadro);
+})();
+
+// Compartilhar, copiar link e imprimir (estudos).
+(function () {
+  function copiar(btn) {
+    var feito = function () { var t = btn.querySelector("span") || btn; var o = t.textContent; t.textContent = "Link copiado!"; setTimeout(function () { t.textContent = o; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href.split("#")[0]).then(feito);
+  }
+  document.querySelectorAll("[data-compartilhar]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var dados = { title: document.title, text: document.title, url: location.href.split("#")[0] };
+      if (navigator.share) navigator.share(dados).catch(function () {});
+      else copiar(b);
+    });
+  });
+  document.querySelectorAll("[data-copiar]").forEach(function (b) { b.addEventListener("click", function () { copiar(b); }); });
+  document.querySelectorAll("[data-imprimir]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll(".rev").forEach(function (el) { el.classList.add("vis"); });  // mostra tudo antes de imprimir
+      document.querySelectorAll("img[loading=lazy]").forEach(function (im) { im.loading = "eager"; });
+      setTimeout(function () { window.print(); }, 400);
+    });
+  });
+})();
+
+// Videos de cena: so baixam e tocam quando aparecem na tela (economiza dados no 4G).
+(function () {
+  var vids = document.querySelectorAll("video[data-src]");
+  if (!vids.length) return;
+  var reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduz || !("IntersectionObserver" in window)) return;  // fica so a imagem parada
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) {
+          var m = v.getAttribute("data-src-m");
+          v.src = (m && window.innerWidth < 760) ? m : v.getAttribute("data-src");
+        }
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      } else { v.pause(); }
+    });
+  }, { rootMargin: "200px 0px" });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+
+// Numeros que contam ate o valor quando aparecem.
+(function () {
+  var els = document.querySelectorAll("[data-contar]");
+  if (!els.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, fim = +el.getAttribute("data-contar"), suf = el.getAttribute("data-sufixo") || "", t0 = null;
+      function passo(t) {
+        if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / 1400), v = Math.round(fim * (1 - Math.pow(1 - p, 3)));
+        el.textContent = v + suf;
+        if (p < 1) requestAnimationFrame(passo);
+      }
+      requestAnimationFrame(passo);
+    });
+  }, { threshold: 0.4 });
+  els.forEach(function (el) { io.observe(el); });
+})();
