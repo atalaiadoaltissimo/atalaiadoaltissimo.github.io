@@ -386,3 +386,6 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
 .numeros { grid-template-columns: repeat(3, 1fr); }
 .numeros strong { font-size: 1.5rem; }
 @media (min-width: 900px) { .numeros { grid-template-columns: repeat(3, 1fr); max-width: 760px; } .numeros strong { font-size: 1.7rem; } }
+.vozes { display: flex; gap: .4rem; margin-bottom: .5rem; }
+.vozes button { font: 700 .72rem "Cinzel", serif; letter-spacing: .04em; color: var(--suave); background: transparent; border: 1px solid #5a4523; border-radius: 99px; padding: .3rem .85rem; cursor: pointer; }
+.vozes button.on { color: #1a130a; background: var(--ouro); border-color: var(--ouro); }

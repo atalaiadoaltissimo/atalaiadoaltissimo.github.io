@@ -251,3 +251,16 @@
   }, { threshold: 0.4 });
   els.forEach(function (el) { io.observe(el); });
 })();
+
+// escolha de voz da narracao (mantem o ponto em que estava)
+document.querySelectorAll(".vozes").forEach(function (g) {
+  var a = g.parentNode.querySelector("audio");
+  g.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b || b.classList.contains("on")) return;
+    var t = a.duration ? a.currentTime / a.duration : 0, tocando = !a.paused;
+    g.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    a.src = b.dataset.voz; a.load();
+    a.addEventListener("loadedmetadata", function f() { a.removeEventListener("loadedmetadata", f);
+      try { a.currentTime = t * a.duration; } catch (e) {} if (tocando) a.play(); });
+  });
+});
