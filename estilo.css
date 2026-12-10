@@ -383,3 +383,6 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
   .eclipse .diamante::before { width: 620%; }
   .eclipse .diamante::after { width: 380%; transform: translate(-50%, -50%) rotate(8deg); opacity: .6; height: 2px; }
 }
+.numeros { grid-template-columns: repeat(3, 1fr); }
+.numeros strong { font-size: 1.5rem; }
+@media (min-width: 900px) { .numeros { grid-template-columns: repeat(3, 1fr); max-width: 760px; } .numeros strong { font-size: 1.7rem; } }
