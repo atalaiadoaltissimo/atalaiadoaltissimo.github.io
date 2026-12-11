@@ -264,3 +264,22 @@ document.querySelectorAll(".vozes").forEach(function (g) {
       try { a.currentTime = t * a.duration; } catch (e) {} if (tocando) a.play(); });
   });
 });
+
+// estatisticas internas (GoatCounter: sem cookies, nada aparece para o visitante)
+function marcar(nome) {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "evento/" + nome, title: nome, event: true }); } catch (e) {}
+}
+document.querySelectorAll(".ouvir audio").forEach(function (a) {
+  var ja = {};
+  a.addEventListener("play", function () {
+    var g = a.parentNode.querySelector(".vozes button.on");
+    var voz = g ? g.textContent.trim().toLowerCase() : "paulo";
+    var est = location.pathname.split("/").pop().replace(".html", "") || "inicio";
+    if (!ja[voz]) { ja[voz] = 1; marcar("ouviu-" + voz + "/" + est); }
+  });
+});
+document.querySelectorAll(".vozes").forEach(function (g) {
+  g.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (b) marcar("escolheu-" + b.textContent.trim().toLowerCase());
+  });
+});

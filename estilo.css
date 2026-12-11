@@ -389,3 +389,14 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
 .vozes { display: flex; gap: .4rem; margin-bottom: .5rem; }
 .vozes button { font: 700 .72rem "Cinzel", serif; letter-spacing: .04em; color: var(--suave); background: transparent; border: 1px solid #5a4523; border-radius: 99px; padding: .3rem .85rem; cursor: pointer; }
 .vozes button.on { color: #1a130a; background: var(--ouro); border-color: var(--ouro); }
+
+/* estudo em partes, negrito do autor, oracao e lista de leituras */
+.estudo p strong { color: var(--ouro2); }
+.secao.parte { margin-top: 3.4rem; padding-top: 1.6rem; border-top: 1px solid var(--linha); }
+.secao.parte .selo { width: 64px; height: 64px; font-size: 1.8rem; }
+.oracao { font-style: italic; line-height: 1.85; padding-left: 1rem; border-left: 2px solid var(--linha); color: var(--texto); }
+.amem { text-align: center; font: 800 1.5rem "Cinzel", serif; color: var(--ouro2); letter-spacing: .1em; margin: 1.6rem 0 2rem !important; }
+.leituras { list-style: none; padding: 0; margin: 1rem 0 1.6rem; display: grid; gap: .5rem; }
+.leituras li { position: relative; padding: .7rem .9rem .7rem 2.4rem; background: var(--fundo2); border: 1px solid var(--linha); border-radius: 10px; }
+.leituras li::before { content: "📖"; position: absolute; left: .75rem; top: .68rem; font-size: .95rem; }
+.leituras strong { color: var(--ouro2); font-family: "Cinzel", serif; font-size: .9rem; letter-spacing: .03em; }
