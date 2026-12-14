@@ -437,3 +437,16 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
 .cta .curtir.fim { margin: 0 .3rem .6rem; }
 .card-curtidas b { font-weight: inherit; }
 @media print { .curtir { display: none !important; } }
+
+/* discografia: 2 linhas de 5 no tablet/computador, 4 capas no celular (pedido 2026-12-13) */
+#discografia .albuns .album:nth-child(n+5) { display: none; }
+@media (min-width: 900px) {
+  #discografia.bloco { margin-left: calc(50% - min(560px, 50vw - 1.5rem)); margin-right: calc(50% - min(560px, 50vw - 1.5rem)); }
+  #discografia .albuns { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #discografia .albuns .album:nth-child(n+5) { display: block; }
+  #discografia .albuns .album:nth-child(n+11) { display: none; }
+  #discografia .album strong { font-size: .8rem; }
+  #discografia .playlist { max-width: 720px; margin-left: auto; margin-right: auto; }
+  main.lista .albuns { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  main.lista:has(.albuns) { max-width: 1120px; }
+}
