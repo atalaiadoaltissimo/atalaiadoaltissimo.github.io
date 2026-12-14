@@ -450,3 +450,11 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
   main.lista .albuns { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   main.lista:has(.albuns) { max-width: 1120px; }
 }
+
+/* seletor de idioma (PT / EN / ES) */
+.ferr { display: flex; align-items: center; gap: .4rem; }
+.idiomas { display: flex; gap: 2px; margin-right: .3rem; border: 1px solid var(--linha); border-radius: 999px; padding: 2px; }
+.idiomas a { font: 700 .72rem "Cinzel", serif; letter-spacing: .04em; color: var(--suave); text-decoration: none; padding: .32rem .5rem; border-radius: 999px; line-height: 1; }
+.idiomas a:hover { color: var(--ouro2); }
+.idiomas a.on { background: var(--ouro); color: #1a120c; }
+@media print { .idiomas { display: none !important; } }

@@ -1,3 +1,6 @@
+// Traducoes curtas: nas paginas /en/ e /es/ o gerador define window.TXT (chave = texto em portugues).
+function tx(s) { return (window.TXT && window.TXT[s]) || s; }
+
 // Barra de leitura, tamanho da letra, voltar ao topo e compartilhar.
 (function () {
   var barra = document.getElementById("progresso");
@@ -23,7 +26,7 @@
   if (comp) comp.onclick = function () {
     var dados = { title: document.title, url: location.href };
     if (navigator.share) { navigator.share(dados).catch(function () {}); return; }
-    navigator.clipboard.writeText(location.href).then(function () { comp.textContent = "Link copiado!"; });
+    navigator.clipboard.writeText(location.href).then(function () { comp.textContent = tx("Link copiado!"); });
   };
 })();
 
@@ -60,8 +63,8 @@
     ev.preventDefault();
     var chave = f.getAttribute("data-chave");
     var pedido = f.pedido.value.trim();
-    if (!pedido) { st.textContent = "Escreva o seu pedido antes de enviar."; f.pedido.focus(); return; }
-    if (!f.consentimento.checked) { st.textContent = "Marque a caixa de concordância para enviar."; return; }
+    if (!pedido) { st.textContent = tx("Escreva o seu pedido antes de enviar."); f.pedido.focus(); return; }
+    if (!f.consentimento.checked) { st.textContent = tx("Marque a caixa de concordância para enviar."); return; }
     if (f.botcheck.checked || !chave) return;
     var anon = f.anonimo.checked;
     var dados = {
@@ -75,16 +78,16 @@
     };
     if (f.email.value.trim()) dados.replyto = f.email.value.trim();
     var btn = f.querySelector("button[type=submit]");
-    btn.disabled = true; st.textContent = "Enviando…";
+    btn.disabled = true; st.textContent = tx("Enviando…");
     fetch("https://api.web3forms.com/submit", {
       method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(dados)
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (j.success) {
         f.reset();
-        st.textContent = "Pedido recebido. Estaremos orando por você. Deus abençoe!";
-      } else { st.textContent = "Não foi possível enviar agora. Tente de novo em instantes."; }
-    }).catch(function () { st.textContent = "Sem conexão. Tente de novo em instantes."; })
+        st.textContent = tx("Pedido recebido. Estaremos orando por você. Deus abençoe!");
+      } else { st.textContent = tx("Não foi possível enviar agora. Tente de novo em instantes."); }
+    }).catch(function () { st.textContent = tx("Sem conexão. Tente de novo em instantes."); })
       .finally(function () { btn.disabled = false; });
   });
 })();
@@ -103,7 +106,7 @@
   var link = document.getElementById("palavra-link");
   if (p.u) { link.querySelector("a").href = p.u; link.hidden = false; }
   var data = document.getElementById("palavra-data");
-  data.textContent = hoje.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  data.textContent = hoje.toLocaleDateString((window.TXT && window.TXT._data) || "pt-BR", { weekday: "long", day: "numeric", month: "long" });
 })();
 
 // ---------- Animacoes discretas (desligadas para quem pede "reduzir movimento") ----------
@@ -189,7 +192,7 @@
 // Compartilhar, copiar link e imprimir (estudos).
 (function () {
   function copiar(btn) {
-    var feito = function () { var t = btn.querySelector("span") || btn; var o = t.textContent; t.textContent = "Link copiado!"; setTimeout(function () { t.textContent = o; }, 2000); };
+    var feito = function () { var t = btn.querySelector("span") || btn; var o = t.textContent; t.textContent = tx("Link copiado!"); setTimeout(function () { t.textContent = o; }, 2000); };
     if (navigator.clipboard) navigator.clipboard.writeText(location.href.split("#")[0]).then(feito);
   }
   document.querySelectorAll("[data-compartilhar]").forEach(function (b) {
@@ -292,9 +295,9 @@ document.querySelectorAll(".vozes").forEach(function (g) {
   el.textContent = chave;
   var st = document.getElementById("pix-status");
   btn.addEventListener("click", function () {
-    function ok() { st.textContent = "Chave copiada! Cole no app do seu banco, na opção PIX."; }
-    if (navigator.clipboard) navigator.clipboard.writeText(chave).then(ok, function () { st.textContent = "Copie a chave acima."; });
-    else st.textContent = "Copie a chave acima.";
+    function ok() { st.textContent = tx("Chave copiada! Cole no app do seu banco, na opção PIX."); }
+    if (navigator.clipboard) navigator.clipboard.writeText(chave).then(ok, function () { st.textContent = tx("Copie a chave acima."); });
+    else st.textContent = tx("Copie a chave acima.");
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "evento/copiou-pix", title: "copiou-pix", event: true });
   });
 })();
@@ -315,7 +318,7 @@ document.querySelectorAll(".vozes").forEach(function (g) {
   function marcar(slug, on) {
     document.querySelectorAll('[data-curtir="' + slug + '"]').forEach(function (b) {
       b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.querySelector(".curtir-txt").textContent = on ? "Curtido" : "Curtir";
+      b.querySelector(".curtir-txt").textContent = on ? tx("Curtido") : tx("Curtir");
     });
   }
   fetch(URL_SB + "curtidas?select=slug,total", { headers: H }).then(function (r) { return r.json(); }).then(function (l) {
