@@ -298,3 +298,41 @@ document.querySelectorAll(".vozes").forEach(function (g) {
     if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "evento/copiou-pix", title: "copiou-pix", event: true });
   });
 })();
+
+// Curtidas com numero visivel (Supabase, projeto atalaia-curtidas). A chave publica e feita para ficar no site.
+(function () {
+  var URL_SB = "https://ctknomzlclejkuoskxka.supabase.co/rest/v1/";
+  var CHAVE = "sb_publishable_tRgcZ7VC5Azb1jbxFygVfQ_TtH-oUzb";
+  var botoes = document.querySelectorAll("[data-curtir]"), cards = document.querySelectorAll("[data-curtidas-card]");
+  if (!botoes.length && !cards.length) return;
+  var H = { apikey: CHAVE, "Content-Type": "application/json" };
+  function mostrar(slug, n) {
+    document.querySelectorAll('[data-curtidas="' + slug + '"]').forEach(function (el) { el.textContent = n > 0 ? n : ""; });
+    document.querySelectorAll('[data-curtidas-card="' + slug + '"]').forEach(function (el) {
+      el.hidden = !(n > 0); var b = el.querySelector("b"); if (b) b.textContent = n;
+    });
+  }
+  function marcar(slug, on) {
+    document.querySelectorAll('[data-curtir="' + slug + '"]').forEach(function (b) {
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.querySelector(".curtir-txt").textContent = on ? "Curtido" : "Curtir";
+    });
+  }
+  fetch(URL_SB + "curtidas?select=slug,total", { headers: H }).then(function (r) { return r.json(); }).then(function (l) {
+    (l || []).forEach(function (x) { mostrar(x.slug, x.total); });
+  }).catch(function () {});
+  var vistos = {};
+  botoes.forEach(function (b) {
+    var slug = b.dataset.curtir;
+    if (!vistos[slug]) { vistos[slug] = 1; try { marcar(slug, localStorage.getItem("curtiu:" + slug) === "1"); } catch (e) {} }
+    b.addEventListener("click", function () {
+      var on = !b.classList.contains("on");
+      marcar(slug, on);
+      if (on) { b.classList.remove("pulsa"); void b.offsetWidth; b.classList.add("pulsa"); }
+      try { localStorage.setItem("curtiu:" + slug, on ? "1" : "0"); } catch (e) {}
+      fetch(URL_SB + "rpc/curtir", { method: "POST", headers: H, body: JSON.stringify({ p_slug: slug, p_curtiu: on }) })
+        .then(function (r) { return r.json(); }).then(function (n) { if (typeof n === "number") mostrar(slug, n); }).catch(function () {});
+      if (on && window.goatcounter && goatcounter.count) goatcounter.count({ path: "evento/curtiu/" + slug, title: "curtiu/" + slug, event: true });
+    });
+  });
+})();

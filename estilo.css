@@ -423,3 +423,17 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
 .apoio-portal p { color: var(--suave); max-width: 520px; margin: 0 auto 1rem; }
 .apoio-portal .btn { display: inline-flex; align-items: center; gap: .5rem; }
 .fecho-apoie { text-align: center; font-style: italic; color: var(--ouro2); margin: 1.6rem 0 2rem; }
+
+/* curtidas (Supabase) */
+.curtir { display: inline-flex; align-items: center; gap: .45rem; margin: .9rem 0 0; padding: .5rem 1.1rem; background: rgba(13,10,7,.55); color: var(--ouro2); border: 1px solid var(--ouro); border-radius: 999px; font: 600 .9rem "Cinzel", serif; letter-spacing: .05em; cursor: pointer; transition: background .2s, transform .15s; }
+.curtir .ic { width: 20px; height: 20px; }
+.curtir:hover { background: rgba(217,180,90,.15); }
+.curtir:active { transform: scale(.95); }
+.curtir.on { background: var(--ouro); color: #1a120c; }
+.curtir.on .ic { fill: #b3261e; stroke: #b3261e; }
+.curtir.pulsa .ic { animation: pulsa .45s ease; }
+@keyframes pulsa { 40% { transform: scale(1.35); } }
+.curtir-n:not(:empty)::before { content: "· "; }
+.cta .curtir.fim { margin: 0 .3rem .6rem; }
+.card-curtidas b { font-weight: inherit; }
+@media print { .curtir { display: none !important; } }
