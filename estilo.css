@@ -400,3 +400,26 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
 .leituras li { position: relative; padding: .7rem .9rem .7rem 2.4rem; background: var(--fundo2); border: 1px solid var(--linha); border-radius: 10px; }
 .leituras li::before { content: "📖"; position: absolute; left: .75rem; top: .68rem; font-size: .95rem; }
 .leituras strong { color: var(--ouro2); font-family: "Cinzel", serif; font-size: .9rem; letter-spacing: .03em; }
+
+/* grade de estudos com 3 colunas no tablet e no computador (pedido 2026-12-13) */
+@media (min-width: 900px) {
+  #estudos.bloco, #series.bloco { margin-left: calc(50% - min(560px, 50vw - 1.5rem)); margin-right: calc(50% - min(560px, 50vw - 1.5rem)); }
+  #estudos .busca { max-width: 720px; margin-left: auto; margin-right: auto; }
+  #estudos .lista-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #estudos .card h2 { font-size: 1.08rem; }
+  #estudos .card div { padding: 1rem 1.1rem 1.2rem; }
+  #estudos .card p { font-size: .92rem; }
+  .lista-estudos { max-width: 1120px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lista-estudos > .busca, .lista-estudos > .sem-result { grid-column: 1 / -1; width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; }
+  .lista-estudos .card h2 { font-size: 1.08rem; }
+}
+
+/* pagina Apoie */
+.apoie .pix { margin: 1.6rem 0; padding: 1.4rem; text-align: center; background: var(--fundo2); border: 1px solid var(--ouro); border-radius: 14px; }
+.apoie .pix-rotulo { font-family: "Cinzel", serif; color: var(--suave); letter-spacing: .08em; font-size: .85rem; margin: 0 0 .4rem; }
+.apoie .pix-chave { font-size: 1.15rem; color: var(--ouro2); word-break: break-all; margin: 0 0 1rem; user-select: all; }
+.apoie .pix .btn { display: inline-flex; align-items: center; gap: .5rem; }
+.apoio-portal { text-align: center; }
+.apoio-portal p { color: var(--suave); max-width: 520px; margin: 0 auto 1rem; }
+.apoio-portal .btn { display: inline-flex; align-items: center; gap: .5rem; }
+.fecho-apoie { text-align: center; font-style: italic; color: var(--ouro2); margin: 1.6rem 0 2rem; }

@@ -283,3 +283,18 @@ document.querySelectorAll(".vozes").forEach(function (g) {
     var b = ev.target.closest("button"); if (b) marcar("escolheu-" + b.textContent.trim().toLowerCase());
   });
 });
+
+// Pagina Apoie: monta a chave PIX (fica dividida no HTML) e copia.
+(function () {
+  var el = document.getElementById("pix-chave"), btn = document.getElementById("pix-copiar");
+  if (!el || !btn) return;
+  var chave = el.dataset.a + "@" + el.dataset.b;
+  el.textContent = chave;
+  var st = document.getElementById("pix-status");
+  btn.addEventListener("click", function () {
+    function ok() { st.textContent = "Chave copiada! Cole no app do seu banco, na opção PIX."; }
+    if (navigator.clipboard) navigator.clipboard.writeText(chave).then(ok, function () { st.textContent = "Copie a chave acima."; });
+    else st.textContent = "Copie a chave acima.";
+    if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "evento/copiou-pix", title: "copiou-pix", event: true });
+  });
+})();
