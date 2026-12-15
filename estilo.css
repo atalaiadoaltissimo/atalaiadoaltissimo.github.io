@@ -458,3 +458,10 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
 .idiomas a:hover { color: var(--ouro2); }
 .idiomas a.on { background: var(--ouro); color: #1a120c; }
 @media print { .idiomas { display: none !important; } }
+
+/* Cenas com video vertical: no tablet/computador mostra o video inteiro no centro, com fundo desfocado */
+.cena-fundo { display: none; }
+@media (min-width: 760px) {
+  .cena-vert .cena-fundo { display: block; position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(30px) brightness(.62) saturate(1.1); z-index: -3; }
+  .cena-vert .cena-video { object-fit: contain; }
+}
