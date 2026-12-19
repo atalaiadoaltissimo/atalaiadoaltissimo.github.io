@@ -469,3 +469,19 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
 /* Sonhos e Revelacoes: video vertical (Shorts) e atalho a mais na grade */
 .player.vertical { aspect-ratio: 9 / 16; width: min(100%, 380px); margin: 1.4rem auto; border-radius: 12px; overflow: hidden; }
 .tiles .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Estudo das sete igrejas: alertas, destaque maior, subtitulos, fotos verticais, numero do versiculo */
+.alerta { margin: 1.4rem 0 !important; padding: .9rem 1.1rem; border-left: 3px solid var(--verm); background: var(--fundo2); border-radius: 0 10px 10px 0; font-weight: 700; color: var(--ouro2); line-height: 1.6; }
+.destaque.grande { font-size: clamp(1.25rem, 5vw, 1.7rem); line-height: 1.5; padding: 1.4rem 1rem; margin: 2rem 0 !important; border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
+.subtitulo { font: 800 1.05rem "Cinzel", serif; color: var(--ouro); letter-spacing: .04em; margin: 2rem 0 .6rem; scroll-margin-top: 70px; }
+.foto.vertical { max-width: 440px; margin: 1.8rem auto; }
+.foto.vertical img { aspect-ratio: auto; border-radius: 12px; }
+.verso sup { font-size: .68em; color: var(--ouro); font-weight: 700; margin-right: .1em; }
+@media print { .alerta { background: #faf6ec !important; color: #111 !important; } }
+.continuar { position: fixed; left: 50%; bottom: 84px; transform: translate(-50%, 20px); opacity: 0; transition: .35s; z-index: 60; display: flex; align-items: center; gap: .3rem; min-width: 250px; max-width: min(92vw, 520px); background: var(--fundo2); border: 1px solid var(--ouro); border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.6); padding: .55rem .5rem .55rem 1rem; }
+.continuar.vis { opacity: 1; transform: translate(-50%, 0); }
+.continuar a { text-decoration: none; color: var(--texto); display: flex; flex-direction: column; min-width: 0; }
+.continuar small { white-space: nowrap; font: 700 .68rem "Cinzel", serif; letter-spacing: .1em; color: var(--ouro); text-transform: uppercase; }
+.continuar strong { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.continuar button { background: none; border: 0; color: var(--suave); font-size: 1.4rem; padding: 0 .5rem; cursor: pointer; }
+@media print { .continuar { display: none !important; } }

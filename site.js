@@ -276,7 +276,7 @@ document.querySelectorAll(".ouvir audio").forEach(function (a) {
   var ja = {};
   a.addEventListener("play", function () {
     var g = a.parentNode.querySelector(".vozes button.on");
-    var voz = g ? g.textContent.trim().toLowerCase() : "paulo";
+    var voz = g ? g.textContent.trim().toLowerCase() : ((/\.(en|es)\.mp3/.exec(a.src) || [0, "paulo"])[1]);
     var est = location.pathname.split("/").pop().replace(".html", "") || "inicio";
     if (!ja[voz]) { ja[voz] = 1; marcar("ouviu-" + voz + "/" + est); }
   });
@@ -338,4 +338,39 @@ document.querySelectorAll(".vozes").forEach(function (g) {
       if (on && window.goatcounter && goatcounter.count) goatcounter.count({ path: "evento/curtiu/" + slug, title: "curtiu/" + slug, event: true });
     });
   });
+})();
+
+// Estudos longos: guarda o ultimo assunto lido e oferece "Continuar de onde parou".
+(function () {
+  var marcas = [].slice.call(document.querySelectorAll("article.estudo .secao[id], article.estudo .subtitulo[id]"));
+  if (!document.querySelector(".indice") || marcas.length < 8) return;
+  var chave = "lendo:" + location.pathname, salvo = null;
+  try { salvo = JSON.parse(localStorage.getItem(chave) || "null"); } catch (e) {}
+  if (salvo && salvo.id && window.scrollY < 300 && !location.hash && document.getElementById(salvo.id)) {
+    var bar = document.createElement("div");
+    bar.className = "continuar";
+    var a = document.createElement("a");
+    a.href = "#" + salvo.id;
+    a.innerHTML = "<small>" + tx("Continuar de onde parou") + "</small><strong></strong>";
+    a.querySelector("strong").textContent = salvo.t;
+    var x = document.createElement("button");
+    x.type = "button"; x.setAttribute("aria-label", "×"); x.textContent = "×";
+    x.onclick = function () { bar.remove(); };
+    a.onclick = function () { setTimeout(function () { bar.remove(); }, 300); };
+    bar.appendChild(a); bar.appendChild(x);
+    document.body.appendChild(bar);
+    setTimeout(function () { bar.classList.add("vis"); }, 600);
+  }
+  var pend = false;
+  window.addEventListener("scroll", function () {
+    if (pend) return; pend = true;
+    setTimeout(function () {
+      pend = false;
+      var atual = null;
+      for (var i = 0; i < marcas.length; i++) { if (marcas[i].getBoundingClientRect().top < 140) atual = marcas[i]; else break; }
+      try {
+        if (atual) localStorage.setItem(chave, JSON.stringify({ id: atual.id, t: (atual.querySelector("h2") || atual).textContent.trim() }));
+      } catch (e) {}
+    }, 400);
+  }, { passive: true });
 })();
