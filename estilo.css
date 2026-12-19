@@ -465,3 +465,7 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
   .cena-vert .cena-fundo { display: block; position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(30px) brightness(.62) saturate(1.1); z-index: -3; }
   .cena-vert .cena-video { object-fit: contain; }
 }
+
+/* Sonhos e Revelacoes: video vertical (Shorts) e atalho a mais na grade */
+.player.vertical { aspect-ratio: 9 / 16; width: min(100%, 380px); margin: 1.4rem auto; border-radius: 12px; overflow: hidden; }
+.tiles .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
