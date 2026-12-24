@@ -490,17 +490,17 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
 .capa-poesia { min-height: 70vh; }
 .capa-poesia .capa-img { object-position: center 40%; }
 .capa-poesia .lema { font-family: "Libre Baskerville", Georgia, serif; letter-spacing: 0; color: var(--texto); font-size: 1rem; margin: .8rem 0 0; }
-.poesia { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
-.estrofe { display: grid; gap: 1.4rem; align-items: center; margin: 0 0 3.6rem; }
-.estrofe img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--linha); }
-.versos { text-align: center; }
-.versos p { margin: 0; font-size: 1.12em; line-height: 1.6; color: var(--texto); }
-.versos span { display: block; margin: 0 0 .75em; text-wrap: balance; }
-.versos cite { display: block; margin-top: 1rem; color: var(--ouro); font: 600 .82rem "Cinzel", serif; letter-spacing: .06em; line-height: 1.7; }
-.estrofe.final .versos p { color: var(--ouro2); font: 600 1.35em/1.9 "Cinzel", serif; }
+.poesia { max-width: 640px; margin: 0 auto; padding: 2rem 1.3rem 3rem; }
+.poesia .texto { margin: 0 0 1.5em; line-height: 1.95; text-wrap: pretty; }
+.poesia cite { display: block; margin-top: .5rem; color: var(--ouro); font: 600 .82rem "Cinzel", serif; letter-spacing: .06em; }
+.poesia .realce { margin: 2.2em 0; color: var(--ouro2); font: 600 1.28em/1.65 "Cinzel", serif; text-align: center; text-wrap: balance; }
+.foto-poesia { margin: 2.6rem 0; }
+.foto-poesia img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--linha); }
+.eu-sou { position: relative; margin: 4rem 0 2rem; border-radius: 14px; overflow: hidden; border: 1px solid var(--linha); }
+.eu-sou img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.eu-sou::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(13,10,7,.92) 88%); }
+.eu-sou div { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 1.4rem 1.2rem 1.5rem; text-align: center; }
+.eu-sou h2 { margin: 0; color: var(--ouro2); font-size: clamp(1.35rem, 6vw, 2rem); line-height: 1.35; text-wrap: balance; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
 .um-so { max-width: 460px; margin: 0 auto; grid-template-columns: 1fr !important; }
-@media (min-width: 760px) {
-  .estrofe { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; margin-bottom: 4.5rem; }
-  .estrofe:nth-of-type(even) img { order: 2; }
-}
-@media (max-width: 420px) { .barra span { letter-spacing: 0; font-size: .58rem; } .versos p { font-size: .98em; } }
+@media (min-width: 760px) { .foto-poesia, .eu-sou { margin-left: -4rem; margin-right: -4rem; } .foto-poesia img, .eu-sou img { aspect-ratio: 1 / 1; } }
+@media (max-width: 420px) { .barra span { letter-spacing: 0; font-size: .58rem; } }
