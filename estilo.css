@@ -504,3 +504,4 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
 .um-so { max-width: 460px; margin: 0 auto; grid-template-columns: 1fr !important; }
 @media (min-width: 760px) { .foto-poesia, .eu-sou { margin-left: -4rem; margin-right: -4rem; } .foto-poesia img, .eu-sou img { aspect-ratio: 1 / 1; } }
 @media (max-width: 420px) { .barra span { letter-spacing: 0; font-size: .58rem; } }
+@media (max-width: 400px) { .barra span { font-size: .52rem; } }  /* 7 abas em celular estreito */
