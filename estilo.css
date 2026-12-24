@@ -485,3 +485,22 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
 .continuar strong { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .continuar button { background: none; border: 0; color: var(--suave); font-size: 1.4rem; padding: 0 .5rem; cursor: pointer; }
 @media print { .continuar { display: none !important; } }
+
+/* ---------- poesia: uma foto por estrofe ---------- */
+.capa-poesia { min-height: 70vh; }
+.capa-poesia .capa-img { object-position: center 40%; }
+.capa-poesia .lema { font-family: "Libre Baskerville", Georgia, serif; letter-spacing: 0; color: var(--texto); font-size: 1rem; margin: .8rem 0 0; }
+.poesia { max-width: 1040px; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
+.estrofe { display: grid; gap: 1.4rem; align-items: center; margin: 0 0 3.6rem; }
+.estrofe img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; border: 1px solid var(--linha); }
+.versos { text-align: center; }
+.versos p { margin: 0; font-size: 1.12em; line-height: 1.6; color: var(--texto); }
+.versos span { display: block; margin: 0 0 .75em; text-wrap: balance; }
+.versos cite { display: block; margin-top: 1rem; color: var(--ouro); font: 600 .82rem "Cinzel", serif; letter-spacing: .06em; line-height: 1.7; }
+.estrofe.final .versos p { color: var(--ouro2); font: 600 1.35em/1.9 "Cinzel", serif; }
+.um-so { max-width: 460px; margin: 0 auto; grid-template-columns: 1fr !important; }
+@media (min-width: 760px) {
+  .estrofe { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; margin-bottom: 4.5rem; }
+  .estrofe:nth-of-type(even) img { order: 2; }
+}
+@media (max-width: 420px) { .barra span { letter-spacing: 0; font-size: .58rem; } .versos p { font-size: .98em; } }
