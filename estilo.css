@@ -505,3 +505,8 @@ video.capa-img, video.hero-fundo { object-fit: cover; }
 @media (min-width: 760px) { .foto-poesia, .eu-sou { margin-left: -4rem; margin-right: -4rem; } .foto-poesia img, .eu-sou img { aspect-ratio: 1 / 1; } }
 @media (max-width: 420px) { .barra span { letter-spacing: 0; font-size: .58rem; } }
 @media (max-width: 400px) { .barra span { font-size: .52rem; } }  /* 7 abas em celular estreito */
+/* capa com titulo escrito na propria imagem: aparece inteira, texto embaixo ("capa_inteira" no estudo) */
+.capa.inteira { display: block; min-height: 0; }
+.capa.inteira::after { display: none; }
+.capa.inteira .capa-img { position: static; display: block; height: auto; max-width: 1100px; margin: 0 auto; object-fit: contain; transform: none !important; }
+.capa.inteira .capa-txt { padding-top: 1.4rem; }
